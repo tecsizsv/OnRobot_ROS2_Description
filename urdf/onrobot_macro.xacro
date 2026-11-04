@@ -2,16 +2,8 @@
 <robot xmlns:xacro="http://wiki.ros.org/xacro">
 
     <!-- Include the macro file for the specific OnRobot model -->
-    <xacro:macro name="onrobot"
-        params="
-        onrobot_type
-        prefix:=''
-        sim_gazebo:=false
-        use_fake_hardware:=false
-        connection_type:=serial
-        device:=/tmp/ttyUR
-        ip_address:=192.168.1.1
-        port:=502
+    <xacro:macro name="onrobot" params="
+        onrobot_type prefix:='' sim_gazebo:=false use_fake_hardware:=false connection_type:=serial device:=/tmp/ttyUR ip_address:=192.168.1.1 port:=502
         ">
 
         <xacro:if value="${onrobot_type == 'rg2'}">
@@ -31,13 +23,13 @@
         </xacro:if>
 
         <!-- Define the OnRobot gripper hardware interface for ROS 2 control -->
-        <ros2_control name="OnRobotGripper" type="actuator">
+        <ros2_control name="OnRobotGripper" type="${'system' if use_fake_hardware else 'actuator'}">
             <hardware>
                 <xacro:if value="${sim_gazebo}">
                     <plugin>gazebo_ros2_control/GazeboSystem</plugin>
                 </xacro:if>
                 <xacro:if value="${use_fake_hardware}">
-                    <plugin>test_hardware_components/TestSingleJointActuator</plugin>
+                    <plugin>mock_components/GenericSystem</plugin>
                 </xacro:if>
                 <xacro:unless value="${sim_gazebo or use_fake_hardware}">
                     <plugin>onrobot_driver/RGHardwareInterface</plugin>
