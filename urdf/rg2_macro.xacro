@@ -40,7 +40,7 @@
       <parent link="${prefix}onrobot_base_link" />
       <child link="${prefix}finger_width_mock_link" />
       <axis xyz="0 0 1" />
-      <limit lower="0" upper="0.110" velocity="0.127" effort="40" />
+      <limit lower="0" upper="0.100" velocity="0.127" effort="40" />
     </joint>
 
     <joint name="${prefix}finger_joint" type="revolute">
